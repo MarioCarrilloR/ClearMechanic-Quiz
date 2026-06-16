@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark, Kahoot-style theme with ClearMechanic navy/orange */
+    --background: 218 46% 19%; /* ~#1a2744 navy */
+    --foreground: 210 40% 98%;
+
+    --card: 218 42% 23%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 218 42% 23%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 215 100% 50%; /* #0069FF ClearMechanic blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 35% 30%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 218 30% 28%;
+    --muted-foreground: 215 20% 75%;
+
+    --accent: 215 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 218 30% 32%;
+    --input: 218 30% 32%;
+    --ring: 215 100% 50%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Quiz background gradient */
+.quiz-gradient {
+  background: radial-gradient(circle at 20% 20%, #243456 0%, #1a2744 55%, #131d33 100%);
+}
