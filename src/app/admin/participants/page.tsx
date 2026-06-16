@@ -11,6 +11,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DeleteAttemptButton } from "@/components/admin/delete-attempt-button";
 import { formatDate } from "@/lib/utils";
 import type { Attempt, Quiz } from "@/lib/types";
 
@@ -84,9 +85,12 @@ export default async function ParticipantsPage({
                     {formatDate(a.created_at)}
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button asChild size="sm" variant="ghost">
-                      <Link href={`/admin/participants/${a.id}`}>Ver</Link>
-                    </Button>
+                    <div className="flex justify-end gap-1">
+                      <Button asChild size="sm" variant="ghost">
+                        <Link href={`/admin/participants/${a.id}`}>Ver</Link>
+                      </Button>
+                      <DeleteAttemptButton attemptId={a.id} />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}

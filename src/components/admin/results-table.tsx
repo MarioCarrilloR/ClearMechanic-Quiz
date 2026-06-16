@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpDown } from "lucide-react";
 import {
@@ -12,6 +13,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
+import { deleteAttempt } from "@/actions/attempts";
 import { formatDate, formatSeconds } from "@/lib/utils";
 import type { Attempt } from "@/lib/types";
 
@@ -26,8 +29,25 @@ export function ResultsTable({
   correctByAttempt: Record<string, number>;
   totalQuestions: number;
 }) {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [pending, start] = useTransition();
+  const [confirmId, setConfirmId] = useState<string | null>(null);
   const [sortKey, setSortKey] = useState<SortKey>("score");
   const [asc, setAsc] = useState(false);
+
+  function remove(id: string) {
+    start(async () => {
+      try {
+        await deleteAttempt(id);
+        toast({ title: "Participante eliminado" });
+        setConfirmId(null);
+        router.refresh();
+      } catch (e) {
+        toast({ variant: "destructive", title: "Error", description: (e as Error).message });
+      }
+    });
+  }
 
   function toggle(key: SortKey) {
     if (key === sortKey) setAsc((p) => !p);
@@ -100,9 +120,30 @@ export function ResultsTable({
             </TableCell>
             <TableCell className="text-xs text-muted-foreground">{formatDate(a.created_at)}</TableCell>
             <TableCell className="text-right">
-              <Button asChild size="sm" variant="ghost">
-                <Link href={`/admin/participants/${a.id}`}>Ver</Link>
-              </Button>
+              <div className="flex justify-end gap-1">
+                <Button asChild size="sm" variant="ghost">
+                  <Link href={`/admin/participants/${a.id}`}>Ver</Link>
+                </Button>
+                {confirmId === a.id ? (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      disabled={pending}
+                      onClick={() => remove(a.id)}
+                    >
+                      Confirmar
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setConfirmId(null)}>
+                      Cancelar
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" variant="ghost" onClick={() => setConfirmId(a.id)}>
+                    Eliminar
+                  </Button>
+                )}
+              </div>
             </TableCell>
           </TableRow>
         ))}

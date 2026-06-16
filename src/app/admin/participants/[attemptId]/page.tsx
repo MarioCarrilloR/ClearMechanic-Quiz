@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DeleteAttemptButton } from "@/components/admin/delete-attempt-button";
 import { formatDate, formatSeconds } from "@/lib/utils";
 import type { Attempt, Quiz } from "@/lib/types";
 
@@ -75,11 +76,17 @@ export default async function AttemptDetailPage({ params }: { params: { attemptI
             {attempt.participant_email} · {quiz?.title} · {formatDate(attempt.created_at)}
           </p>
         </div>
-        {quiz && (
-          <Button asChild variant="outline">
-            <Link href={`/admin/results/${quiz.id}`}>Volver a resultados</Link>
-          </Button>
-        )}
+        <div className="flex gap-2">
+          {quiz && (
+            <Button asChild variant="outline">
+              <Link href={`/admin/results/${quiz.id}`}>Volver a resultados</Link>
+            </Button>
+          )}
+          <DeleteAttemptButton
+            attemptId={attempt.id}
+            redirectTo={quiz ? `/admin/results/${quiz.id}` : "/admin/participants"}
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
