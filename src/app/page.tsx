@@ -10,12 +10,13 @@ export default async function HomePage() {
   return (
     <main className="quiz-gradient flex min-h-screen flex-col items-center justify-center px-6 text-center">
       <Logo className="mb-8 text-2xl" />
-      <h1 className="max-w-2xl text-4xl font-extrabold leading-tight sm:text-5xl">
-        Aprende jugando con <span className="text-primary">ClearMechanic Quiz</span>
+      <h1 className="max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
+        Plataforma de evaluación de <span className="text-primary">entrenamiento continuo</span>
       </h1>
       <p className="mt-4 max-w-xl text-muted-foreground">
-        Crea quizzes interactivos estilo Kahoot para tu equipo. Cada participante responde a su
-        propio ritmo, gana puntos por velocidad y compite en el leaderboard.
+        Herramienta interna de ClearMechanic para crear y aplicar exámenes de capacitación.
+        Mide el conocimiento del equipo, registra los resultados y da seguimiento al desempeño
+        de cada participante.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         {isAdmin ? (
@@ -29,7 +30,7 @@ export default async function HomePage() {
         )}
       </div>
       <p className="mt-10 text-sm text-muted-foreground">
-        ¿Tienes un link de quiz? Ábrelo directamente para participar.
+        ¿Recibiste el enlace de un examen? Ábrelo directamente para realizarlo.
       </p>
     </main>
   );
